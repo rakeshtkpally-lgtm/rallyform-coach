@@ -31,42 +31,71 @@ from google.adk.tools.preload_memory_tool import PreloadMemoryTool
 from google.genai import types
 
 from app.agent import (
-    app as adk_app,
+    FAST_MODEL,
+    STANDARD_MODEL,
+    dispatch_route,
+    intent_router_agent,
+    load_session_context,
+    progress_analyst_agent,
+    result_logger_agent,
+    root_agent,
+    session_planner_agent,
+    verify_and_emit_plan,
 )
 from app.agent import (
-    coach_agent,
-    load_session_context,
-    root_agent,
-    verify_and_emit_plan,
+    app as adk_app,
 )
 from app.api import router as rallyform_router
 from app.memory import generate_memories_callback
+from app.model_router import apply_strategic_model_routing
 from app.observability import TRACE_RECORDER, CoachObservabilityPlugin
 from app.schemas import PlanBlock, PracticePlan
 
 
-def test_adk2_workflow_structure_single_agent_and_five_pillars() -> None:
-    """Verify ADK 2.0 Workflow uses ONE LlmAgent, memory hooks, compaction, and tracing plugin."""
+def test_adk2_workflow_structure_multi_agent_and_five_pillars() -> None:
+    """Verify ADK 2.0 multi-agent Workflow, strategic model tiers, memory, compaction, and tracing."""
     assert isinstance(root_agent, Workflow)
     assert root_agent.name == "rallyform_coach"
 
     nodes = list(root_agent.graph.nodes)
     node_names = {n.name for n in nodes}
-    assert {"load_session_context", "coach_agent", "verify_and_emit_plan"} <= node_names
+    assert {
+        "load_session_context",
+        "intent_router_agent",
+        "dispatch_route",
+        "session_planner_agent",
+        "result_logger_agent",
+        "progress_analyst_agent",
+        "verify_and_emit_plan",
+    } <= node_names
 
-    # Enforce "Use one agent" requirement
-    llm_nodes = [n for n in nodes if isinstance(n, LlmAgent)]
-    assert len(llm_nodes) == 1
-    assert llm_nodes[0].name == "coach_agent"
+    # Verify multi-agent specialist architecture (router + 3 domain specialists)
+    llm_nodes = {n.name: n for n in nodes if isinstance(n, LlmAgent)}
+    assert set(llm_nodes.keys()) == {
+        "intent_router_agent",
+        "session_planner_agent",
+        "result_logger_agent",
+        "progress_analyst_agent",
+    }
+
+    # Verify strategic model tier allocation & dynamic routing callback
+    assert intent_router_agent.model.model == FAST_MODEL
+    assert progress_analyst_agent.model.model == FAST_MODEL
+    assert result_logger_agent.model.model == STANDARD_MODEL
+    assert session_planner_agent.model.model == STANDARD_MODEL
+    assert session_planner_agent.before_model_callback is apply_strategic_model_routing
+    assert result_logger_agent.before_model_callback is apply_strategic_model_routing
+    assert progress_analyst_agent.before_model_callback is apply_strategic_model_routing
+    assert dispatch_route is not None
 
     # Context & Memory checks
-    assert any(isinstance(t, PreloadMemoryTool) for t in coach_agent.tools)
-    assert coach_agent.after_agent_callback is generate_memories_callback
+    assert any(isinstance(t, PreloadMemoryTool) for t in session_planner_agent.tools)
+    assert session_planner_agent.after_agent_callback is generate_memories_callback
     assert adk_app.events_compaction_config is not None
     assert adk_app.resumability_config is not None
     assert adk_app.resumability_config.is_resumable is True
 
-    # Observability plugin check
+    # Observability & PII plugin check
     assert adk_app.name == "app"
     assert any(isinstance(p, CoachObservabilityPlugin) for p in adk_app.plugins)
 

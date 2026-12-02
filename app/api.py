@@ -192,9 +192,12 @@ async def coach_chat(payload: ChatRequest, request: Request) -> dict[str, Any]:
             new_message=user_msg,
         ):
             if event.content and event.content.parts:
+                # Skip internal structured JSON output emitted by the intake router.
+                if getattr(event, "author", None) != "intent_router_agent":
+                    for part in event.content.parts:
+                        if getattr(part, "text", None):
+                            reply_chunks.append(part.text)
                 for part in event.content.parts:
-                    if getattr(part, "text", None):
-                        reply_chunks.append(part.text)
                     fc = getattr(part, "function_call", None)
                     if fc and fc.name:
                         tool_calls.append(fc.name)
@@ -226,6 +229,7 @@ async def coach_chat(payload: ChatRequest, request: Request) -> dict[str, Any]:
         "constraints": state.get("session_constraints") or {},
         "pending_result_draft": state.get("pending_result_draft"),
         "last_validation_report": state.get("last_validation_report"),
+        "routing": state.get("model_route_decision") or workflow_output.get("routing"),
         "tool_calls": tool_calls,
         "traces": TRACE_RECORDER.recent(limit=25, session_id=session_id),
     }

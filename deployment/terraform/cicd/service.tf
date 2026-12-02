@@ -115,6 +115,21 @@ resource "google_vertex_ai_reasoning_engine" "app" {
         name  = "RALLYFORM_LOG_JSON"
         value = "true"
       }
+
+      env {
+        name  = "FAST_MODEL"
+        value = "gemini-3.5-flash-lite"
+      }
+
+      env {
+        name  = "STANDARD_MODEL"
+        value = "gemini-3.8-flash"
+      }
+
+      env {
+        name  = "REASONING_MODEL"
+        value = "gemini-3.1-pro-preview"
+      }
     }
 
     source_code_spec {

@@ -31,6 +31,7 @@ from app.catalog import (
     load_catalog,
     normalize_equipment_list,
 )
+from app.pii import scrub_text
 from app.schemas import (
     Drill,
     PlanValidationReport,
@@ -357,11 +358,13 @@ def parse_result_entry(
             else:
                 drill = get_drill_by_id("fw_solo_split_step_front", catalog=drills)
 
-    resolved_notes = (notes if notes is not None else raw_text).strip()
+    resolved_notes_raw = (notes if notes is not None else raw_text).strip()
+    resolved_notes, _ = scrub_text(resolved_notes_raw)
+    scrubbed_raw_input, _ = scrub_text(raw_text.strip())
     resolved_miss = (
         miss_pattern.strip().lower()
         if miss_pattern and miss_pattern.strip()
-        else detect_miss_pattern(resolved_notes or raw_text)
+        else detect_miss_pattern(resolved_notes or scrubbed_raw_input)
     )
     resolved_date = practiced_at or datetime.datetime.now(datetime.UTC).isoformat()
 
@@ -411,7 +414,7 @@ def parse_result_entry(
         unit=resolved_unit,
         miss_pattern=resolved_miss,
         notes=resolved_notes,
-        raw_input=raw_text.strip(),
+        raw_input=scrubbed_raw_input,
         practiced_at=resolved_date,
         idempotency_key=idem_key,
         is_valid=is_valid,
