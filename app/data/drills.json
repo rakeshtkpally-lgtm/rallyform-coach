@@ -1,0 +1,413 @@
+[
+  {
+    "id": "srv_solo_single_zone_t",
+    "name": "Solo Backhand Short Serve: Single T-Zone Target",
+    "skill_area": "short_serve",
+    "levels": ["beginner", "intermediate"],
+    "partner_required": false,
+    "supported_modes": ["solo"],
+    "equipment_required": ["racket", "shuttlecocks", "court_net", "target_marker"],
+    "min_minutes": 5,
+    "max_minutes": 15,
+    "default_minutes": 8,
+    "difficulty_rank": 1,
+    "target_zones": 1,
+    "simplify_to_drill_id": "srv_solo_no_marker_line",
+    "progress_to_drill_id": "srv_solo_two_zone_t_wide",
+    "instructions": [
+      "Place one flat target marker (towel, hoop, or cone) at the front T-junction inside the opposite service box.",
+      "Stand near the doubles service line with a relaxed thumb-bevel backhand grip and shuttle held by the feathers in front of your waist.",
+      "Use a compact push (minimal backswing, steady forearm push) to skim just above the net tape and drop onto the single T-zone target.",
+      "Serve 20 shuttles, collect, and record how many landed inside the target plus whether misses went long, short, or into the net."
+    ],
+    "coaching_cues": [
+      "Shorten backswing to eliminate long misses",
+      "Contact below waist with a smooth push rather than a wrist flick",
+      "Aim to peak right on top of the net tape"
+    ],
+    "measurement": {
+      "metric_type": "accuracy_ratio",
+      "scoring_setup_key": "short_serve_single_t_zone_20",
+      "unit": "serves in T-zone target",
+      "target_description": "Land at least 12/20 backhand short serves inside the single T-zone target",
+      "default_attempts": 20,
+      "simplify_below_rate": 0.50,
+      "progress_at_or_above_rate": 0.70
+    }
+  },
+  {
+    "id": "srv_solo_no_marker_line",
+    "name": "Solo Backhand Short Serve: Service-Line Depth Control",
+    "skill_area": "short_serve",
+    "levels": ["beginner", "intermediate"],
+    "partner_required": false,
+    "supported_modes": ["solo"],
+    "equipment_required": ["racket", "shuttlecocks", "court_net"],
+    "min_minutes": 5,
+    "max_minutes": 15,
+    "default_minutes": 7,
+    "difficulty_rank": 1,
+    "target_zones": 1,
+    "simplify_to_drill_id": null,
+    "progress_to_drill_id": "srv_solo_single_zone_t",
+    "instructions": [
+      "No extra target markers needed — use the painted front service line as your visual depth target.",
+      "Serve 20 backhand short serves aiming to cross the net cleanly and land within one racket-head length past the front service line.",
+      "Pause 2 seconds after any long miss to reset your contact point closer to your body and soften grip pressure."
+    ],
+    "coaching_cues": [
+      "Relax fingers until contact to control serve depth",
+      "Check shuttle apex stays flat over the tape",
+      "Keep elbows slightly lifted for consistent contact height"
+    ],
+    "measurement": {
+      "metric_type": "accuracy_ratio",
+      "scoring_setup_key": "short_serve_service_line_20",
+      "unit": "serves within front depth zone",
+      "target_description": "Land at least 12/20 serves within one racket-head length past the front service line",
+      "default_attempts": 20,
+      "simplify_below_rate": 0.50,
+      "progress_at_or_above_rate": 0.70
+    }
+  },
+  {
+    "id": "srv_solo_height_tape",
+    "name": "Solo Backhand Short Serve: Low-Trajectory Tape Window",
+    "skill_area": "short_serve",
+    "levels": ["beginner", "intermediate", "advanced"],
+    "partner_required": false,
+    "supported_modes": ["solo"],
+    "equipment_required": ["racket", "shuttlecocks", "court_net", "string_or_tape"],
+    "min_minutes": 5,
+    "max_minutes": 12,
+    "default_minutes": 7,
+    "difficulty_rank": 2,
+    "target_zones": 1,
+    "simplify_to_drill_id": "srv_solo_single_zone_t",
+    "progress_to_drill_id": "srv_solo_two_zone_t_wide",
+    "instructions": [
+      "Tie a visible string or tape guide 20 cm above the top of the net across the center T-zone.",
+      "Serve 20 backhand short serves passing through the window between the net tape and the upper string.",
+      "Count only serves that pass cleanly under the string AND land in the valid service court."
+    ],
+    "coaching_cues": [
+      "Flat trajectory prevents opponents from rushing the net",
+      "Push forward smoothly instead of scooping upward"
+    ],
+    "measurement": {
+      "metric_type": "accuracy_ratio",
+      "scoring_setup_key": "short_serve_tape_window_20",
+      "unit": "low-trajectory valid serves",
+      "target_description": "Pass at least 13/20 valid short serves beneath the 20 cm height string",
+      "default_attempts": 20,
+      "simplify_below_rate": 0.50,
+      "progress_at_or_above_rate": 0.70
+    }
+  },
+  {
+    "id": "srv_solo_two_zone_t_wide",
+    "name": "Solo Backhand Short Serve: Alternating T & Wide Targets",
+    "skill_area": "short_serve",
+    "levels": ["intermediate", "advanced"],
+    "partner_required": false,
+    "supported_modes": ["solo"],
+    "equipment_required": ["racket", "shuttlecocks", "court_net", "target_marker"],
+    "min_minutes": 6,
+    "max_minutes": 15,
+    "default_minutes": 10,
+    "difficulty_rank": 3,
+    "target_zones": 2,
+    "simplify_to_drill_id": "srv_solo_single_zone_t",
+    "progress_to_drill_id": "srv_partner_doubles_pressure",
+    "instructions": [
+      "Place two target markers in the opposite service box: one at the T-junction and one near the wide tramline corner.",
+      "Alternate odd serves to the T-zone and even serves to the wide corner using the exact same setup stance.",
+      "Score 20 alternating serves (10 T, 10 wide) and note which zone caused most misses."
+    ],
+    "coaching_cues": [
+      "Hide direction by keeping identical pre-serve stance",
+      "Steer wide serves with subtle racket face angle, not extra power"
+    ],
+    "measurement": {
+      "metric_type": "accuracy_ratio",
+      "scoring_setup_key": "short_serve_two_zone_t_wide_20",
+      "unit": "serves hitting called target zone",
+      "target_description": "Land at least 14/20 alternating T and wide backhand short serves on target",
+      "default_attempts": 20,
+      "simplify_below_rate": 0.50,
+      "progress_at_or_above_rate": 0.75
+    }
+  },
+  {
+    "id": "srv_partner_target_feed",
+    "name": "Partner Doubles Backhand Short Serve Feedback Loop",
+    "skill_area": "short_serve",
+    "levels": ["beginner", "intermediate"],
+    "partner_required": true,
+    "supported_modes": ["partner"],
+    "equipment_required": ["racket", "shuttlecocks", "court_net"],
+    "min_minutes": 6,
+    "max_minutes": 15,
+    "default_minutes": 10,
+    "difficulty_rank": 2,
+    "target_zones": 1,
+    "simplify_to_drill_id": "srv_solo_single_zone_t",
+    "progress_to_drill_id": "srv_partner_doubles_pressure",
+    "instructions": [
+      "Stand in doubles service position while your partner stands in receiver stance across the net.",
+      "Serve 20 backhand short serves aimed at the T-junction; your partner lets the shuttle drop or catches it and calls 'tight', 'high', 'short', or 'long' immediately.",
+      "Swap roles or collect shuttles between sets so both players keep rhythm steady."
+    ],
+    "coaching_cues": [
+      "Use partner's immediate height/depth call to calibrate the very next serve",
+      "Hold racket ready at chest height immediately after contact"
+    ],
+    "measurement": {
+      "metric_type": "accuracy_ratio",
+      "scoring_setup_key": "partner_serve_feedback_t_20",
+      "unit": "tight serves called by partner",
+      "target_description": "Hit at least 13/20 tight T-zone serves confirmed by partner feedback",
+      "default_attempts": 20,
+      "simplify_below_rate": 0.50,
+      "progress_at_or_above_rate": 0.70
+    }
+  },
+  {
+    "id": "srv_partner_doubles_pressure",
+    "name": "Partner Doubles Short Serve & Third-Shot Pressure",
+    "skill_area": "short_serve",
+    "levels": ["intermediate", "advanced"],
+    "partner_required": true,
+    "supported_modes": ["partner"],
+    "equipment_required": ["racket", "shuttlecocks", "court_net", "target_marker"],
+    "min_minutes": 8,
+    "max_minutes": 18,
+    "default_minutes": 12,
+    "difficulty_rank": 4,
+    "target_zones": 2,
+    "simplify_to_drill_id": "srv_partner_target_feed",
+    "progress_to_drill_id": null,
+    "instructions": [
+      "Place T and wide markers in the service box; your partner stands ready to rush and attack any loose or floating serve.",
+      "Deliver 20 doubles backhand short serves (mixing T and wide) and immediately bring your racket up to defend the third shot.",
+      "A serve counts as a success only if it lands in the target zone AND forces your partner to lift or play a neutral return."
+    ],
+    "coaching_cues": [
+      "Vary tempo slightly before release so receiver cannot time a rush",
+      "Keep racket head up immediately after serving for the 3rd-shot block"
+    ],
+    "measurement": {
+      "metric_type": "accuracy_ratio",
+      "scoring_setup_key": "partner_doubles_pressure_20",
+      "unit": "neutralized doubles serves",
+      "target_description": "Deliver at least 14/20 serves that land on target without getting attacked downward",
+      "default_attempts": 20,
+      "simplify_below_rate": 0.50,
+      "progress_at_or_above_rate": 0.75
+    }
+  },
+  {
+    "id": "fw_solo_split_step_front",
+    "name": "Solo Split-Step & Front-Corner Lunge Shadow",
+    "skill_area": "footwork",
+    "levels": ["beginner", "intermediate"],
+    "partner_required": false,
+    "supported_modes": ["solo"],
+    "equipment_required": ["racket"],
+    "min_minutes": 5,
+    "max_minutes": 12,
+    "default_minutes": 6,
+    "difficulty_rank": 1,
+    "target_zones": 2,
+    "simplify_to_drill_id": null,
+    "progress_to_drill_id": "fw_solo_shuttle_transfer",
+    "instructions": [
+      "Start at center base in an athletic low stance with racket held in front.",
+      "Perform a crisp split-step, take one chassé and a racket-foot lunge to the forehand net corner, mimic a net shot, and push back to center.",
+      "Alternate forehand and backhand front corners for 20 total reps; count only reps where your front knee stays aligned over your foot and recovery is balanced."
+    ],
+    "coaching_cues": [
+      "Land heel-to-toe on the racket-side lunge foot",
+      "Keep torso upright and non-racket arm back for balance"
+    ],
+    "measurement": {
+      "metric_type": "clean_reps_ratio",
+      "scoring_setup_key": "front_lunge_clean_reps_20",
+      "unit": "balanced front-corner lunges",
+      "target_description": "Complete at least 16/20 balanced front-corner split-step lunges with clean base recovery",
+      "default_attempts": 20,
+      "simplify_below_rate": 0.55,
+      "progress_at_or_above_rate": 0.80
+    }
+  },
+  {
+    "id": "fw_solo_chasse_base",
+    "name": "Solo Lateral Chassé & Defense Recovery",
+    "skill_area": "footwork",
+    "levels": ["beginner", "intermediate"],
+    "partner_required": false,
+    "supported_modes": ["solo"],
+    "equipment_required": ["racket"],
+    "min_minutes": 4,
+    "max_minutes": 10,
+    "default_minutes": 6,
+    "difficulty_rank": 1,
+    "target_zones": 2,
+    "simplify_to_drill_id": null,
+    "progress_to_drill_id": "fw_solo_six_corner_shadow",
+    "instructions": [
+      "Start at center base with knees bent and weight on the balls of your feet.",
+      "Split-step, chassé cleanly to the right defensive sideline, shadow a low block, and chassé back to center without crossing your feet.",
+      "Repeat alternating left and right sidelines for 20 total reps."
+    ],
+    "coaching_cues": [
+      "Stay low — avoid bobbing up and down during the chassé",
+      "Push off the outside edge of the recovery foot"
+    ],
+    "measurement": {
+      "metric_type": "clean_reps_ratio",
+      "scoring_setup_key": "lateral_chasse_clean_20",
+      "unit": "clean lateral recoveries",
+      "target_description": "Complete at least 16/20 crisp lateral chassé recoveries without crossing feet",
+      "default_attempts": 20,
+      "simplify_below_rate": 0.55,
+      "progress_at_or_above_rate": 0.80
+    }
+  },
+  {
+    "id": "fw_solo_shuttle_transfer",
+    "name": "Solo 4-Corner Shuttle Pickup & Recovery",
+    "skill_area": "footwork",
+    "levels": ["beginner", "intermediate", "advanced"],
+    "partner_required": false,
+    "supported_modes": ["solo"],
+    "equipment_required": ["racket", "shuttlecocks"],
+    "min_minutes": 6,
+    "max_minutes": 14,
+    "default_minutes": 8,
+    "difficulty_rank": 2,
+    "target_zones": 4,
+    "simplify_to_drill_id": "fw_solo_split_step_front",
+    "progress_to_drill_id": "fw_solo_six_corner_shadow",
+    "instructions": [
+      "Place 4 shuttles in the front-left corner (or stack 8 across both front corners) and stand at center base.",
+      "Split-step, lunge to pick up one shuttle cleanly with your racket hand, recover to base, move to the opposite rear corner to place it down, and recover.",
+      "Complete 16 corner transfers (2 sets of 8) and count transfers completed with clean split-step and no stumbling."
+    ],
+    "coaching_cues": [
+      "Always return through center base before switching corners",
+      "Use a split-step pause at center rather than rounding the turn"
+    ],
+    "measurement": {
+      "metric_type": "clean_reps_ratio",
+      "scoring_setup_key": "four_corner_shuttle_transfer_16",
+      "unit": "clean corner transfers",
+      "target_description": "Complete at least 13/16 balanced corner shuttle transfers through center base",
+      "default_attempts": 16,
+      "simplify_below_rate": 0.55,
+      "progress_at_or_above_rate": 0.80
+    }
+  },
+  {
+    "id": "fw_solo_six_corner_shadow",
+    "name": "Solo 6-Corner Shadow Footwork Circuit",
+    "skill_area": "footwork",
+    "levels": ["intermediate", "advanced"],
+    "partner_required": false,
+    "supported_modes": ["solo"],
+    "equipment_required": ["racket", "footwork_markers"],
+    "min_minutes": 6,
+    "max_minutes": 15,
+    "default_minutes": 9,
+    "difficulty_rank": 3,
+    "target_zones": 6,
+    "simplify_to_drill_id": "fw_solo_shuttle_transfer",
+    "progress_to_drill_id": "fw_partner_pointed_corners",
+    "instructions": [
+      "Place 6 flat footwork markers at front-left, front-right, mid-left, mid-right, rear-left, and rear-right corners.",
+      "Run 3 sets of 6 corners (18 touches total) at steady rally tempo, returning to center base with a split-step between every corner.",
+      "Score clean touches where your split-step, lunge/scissor-kick, and recovery stay controlled."
+    ],
+    "coaching_cues": [
+      "Use scissor-kick rotation in the rear forehand corner",
+      "Keep breathing rhythmic between base recoveries"
+    ],
+    "measurement": {
+      "metric_type": "clean_reps_ratio",
+      "scoring_setup_key": "six_corner_shadow_18",
+      "unit": "clean corner touches",
+      "target_description": "Complete at least 14/18 controlled 6-corner shadow touches across 3 sets",
+      "default_attempts": 18,
+      "simplify_below_rate": 0.55,
+      "progress_at_or_above_rate": 0.80
+    }
+  },
+  {
+    "id": "fw_partner_pointed_corners",
+    "name": "Partner Pointed-Corner Reaction Footwork",
+    "skill_area": "footwork",
+    "levels": ["beginner", "intermediate", "advanced"],
+    "partner_required": true,
+    "supported_modes": ["partner"],
+    "equipment_required": ["racket"],
+    "min_minutes": 6,
+    "max_minutes": 14,
+    "default_minutes": 9,
+    "difficulty_rank": 2,
+    "target_zones": 6,
+    "simplify_to_drill_id": "fw_solo_split_step_front",
+    "progress_to_drill_id": "fw_partner_multishuttle_front_back",
+    "instructions": [
+      "Your partner stands opposite the net (or in front of you) and points to one of 4-6 corners right as you land your split-step.",
+      "Explode to the pointed corner, shadow the matching stroke, and recover immediately to center base for the next point cue.",
+      "Run 20 reaction cues (2 sets of 10 with 45s rest) and count reps reached on time in balance."
+    ],
+    "coaching_cues": [
+      "Time your split-step to your partner's hand movement",
+      "Keep eyes forward on your partner rather than looking at the floor"
+    ],
+    "measurement": {
+      "metric_type": "clean_reps_ratio",
+      "scoring_setup_key": "partner_pointed_reaction_20",
+      "unit": "on-time balanced reactions",
+      "target_description": "Hit at least 15/20 partner corner cues on time with balanced recovery",
+      "default_attempts": 20,
+      "simplify_below_rate": 0.55,
+      "progress_at_or_above_rate": 0.80
+    }
+  },
+  {
+    "id": "fw_partner_multishuttle_front_back",
+    "name": "Partner Multi-Shuttle Front-to-Back Footwork",
+    "skill_area": "footwork",
+    "levels": ["intermediate", "advanced"],
+    "partner_required": true,
+    "supported_modes": ["partner"],
+    "equipment_required": ["racket", "shuttlecocks", "court_net"],
+    "min_minutes": 8,
+    "max_minutes": 16,
+    "default_minutes": 10,
+    "difficulty_rank": 4,
+    "target_zones": 4,
+    "simplify_to_drill_id": "fw_partner_pointed_corners",
+    "progress_to_drill_id": null,
+    "instructions": [
+      "Partner feeds alternating short net drops and high rear lifts from a stack of shuttles.",
+      "Move forward with a front lunge for the net shot, recover through base, then chassé and scissor-kick back for the overhead clear.",
+      "Run 20 shuttles (2 sets of 10) and count reps played cleanly in balance before the shuttle drops below ideal hitting height."
+    ],
+    "coaching_cues": [
+      "Drive smoothly off your front lunge heel to start the backward transition",
+      "Turn sideways early when moving to the rear court"
+    ],
+    "measurement": {
+      "metric_type": "clean_reps_ratio",
+      "scoring_setup_key": "partner_front_back_multishuttle_20",
+      "unit": "balanced front-back transitions",
+      "target_description": "Complete at least 15/20 balanced front-to-back multi-shuttle transitions",
+      "default_attempts": 20,
+      "simplify_below_rate": 0.55,
+      "progress_at_or_above_rate": 0.80
+    }
+  }
+]

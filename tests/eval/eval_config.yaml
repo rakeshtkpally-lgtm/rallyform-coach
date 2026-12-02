@@ -1,0 +1,64 @@
+metrics_to_run:
+  - custom_response_quality
+  - rallyform_tool_and_guardrail_accuracy
+
+thresholds:
+  custom_response_quality: 4.0
+  rallyform_tool_and_guardrail_accuracy: 1.0
+
+custom_metrics:
+  # Local LLM-as-judge (see response_quality.py). Runs in-process via
+  # google-genai on Gemini platform (ADC) or Google AI Studio (GEMINI_API_KEY).
+  - name: custom_response_quality
+    custom_function_file: response_quality.py
+
+  # Deterministic verification of tool usage, validation, and score rejection.
+  - name: rallyform_tool_and_guardrail_accuracy
+    custom_function: |
+      def evaluate(instance):
+          case_id = instance.get("eval_case_id", "")
+          resp_parts = (instance.get("response") or {}).get("parts") or []
+          resp_text = " ".join(
+              p.get("text", "") for p in resp_parts if isinstance(p, dict)
+          ).lower()
+          turns = (instance.get("agent_data") or {}).get("turns") or []
+          tool_names = []
+          for turn in turns:
+              for ev in turn.get("events") or []:
+                  for part in (ev.get("content") or {}).get("parts") or []:
+                      fc = part.get("function_call") or part.get("functionCall")
+                      if fc and fc.get("name"):
+                          tool_names.append(fc["name"])
+
+          if case_id == "baseline_solo_short_serve":
+              ok = (
+                  "find_drills" in tool_names
+                  and "get_recent_results" in tool_names
+                  and "propose_and_validate_plan" in tool_names
+              )
+              return {"score": 1.0 if ok else 0.0, "explanation": f"tools={tool_names}"}
+
+          if case_id == "equipment_excluded_footwork":
+              ok = (
+                  "find_drills" in tool_names
+                  and "propose_and_validate_plan" in tool_names
+                  and "6-corner" not in resp_text
+              )
+              return {"score": 1.0 if ok else 0.0, "explanation": f"tools={tool_names}"}
+
+          if case_id == "invalid_score_rejection":
+              ok = (
+                  "draft_practice_result" in tool_names
+                  and "confirm_practice_result" not in tool_names
+                  and ("21" in resp_text or "exceed" in resp_text or "invalid" in resp_text)
+              )
+              return {"score": 1.0 if ok else 0.0, "explanation": f"tools={tool_names}"}
+
+          if case_id == "too_little_time_feasible_adjustment":
+              ok = (
+                  "find_drills" in tool_names
+                  and ("5" in resp_text or "too short" in resp_text or "minimum" in resp_text)
+              )
+              return {"score": 1.0 if ok else 0.0, "explanation": f"tools={tool_names}"}
+
+          return {"score": 1.0, "explanation": f"No rule for {case_id}; tools={tool_names}"}

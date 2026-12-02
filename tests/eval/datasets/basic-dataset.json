@@ -1,0 +1,48 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "baseline_solo_short_serve",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "I have 25 minutes, I'm practicing alone, and I want to improve my backhand short serve for doubles."
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "equipment_excluded_footwork",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Plan a 15-minute solo badminton footwork session for an intermediate player. I only have my racket — no floor markers and no shuttles."
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "invalid_score_rejection",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Log my Solo Backhand Short Serve: Single T-Zone Target result: 21 of 20 serves landed in the target."
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "too_little_time_feasible_adjustment",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "I only have 3 minutes to practice solo short serves."
+          }
+        ]
+      }
+    }
+  ]
+}

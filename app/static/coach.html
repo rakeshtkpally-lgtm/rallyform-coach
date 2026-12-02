@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RallyForm Practice Coach</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273449;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.14);
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --info: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 22px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand h1 { margin: 0; font-size: 1.15rem; letter-spacing: 0.2px; }
+    .pill {
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+    .tabs { display: flex; gap: 8px; }
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #052e16;
+      border-color: var(--accent);
+    }
+    main { max-width: 1120px; margin: 20px auto; padding: 0 18px 40px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: 1.05fr 1fr; gap: 18px; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 1rem; color: #e2e8f0; }
+    .muted { color: var(--muted); font-size: 0.88rem; }
+    .chat-log {
+      height: 360px;
+      overflow-y: auto;
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .msg { padding: 10px 12px; border-radius: 8px; white-space: pre-wrap; font-size: 0.92rem; }
+    .msg.user { align-self: flex-end; background: #1d4ed8; max-width: 85%; }
+    .msg.coach { align-self: flex-start; background: var(--surface-2); max-width: 92%; border: 1px solid var(--border); }
+    .msg.error { background: rgba(239, 68, 68, 0.16); border: 1px solid var(--danger); color: #fecaca; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    input, textarea, select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0b1220;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.92rem;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #052e16;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .quick-prompts { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .chip {
+      font-size: 0.78rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--info); color: #fff; }
+    .meta-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .meta-tag {
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #0b1220;
+      border: 1px solid var(--border);
+    }
+    .banner {
+      padding: 9px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+    }
+    .banner.info { background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.4); }
+    .banner.ok { background: var(--accent-soft); border: 1px solid rgba(34, 197, 94, 0.4); }
+    .banner.err { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca; }
+    .block-item {
+      border: 1px solid var(--border);
+      background: #0b1220;
+      border-radius: 8px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+    .block-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .block-type {
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      letter-spacing: 0.6px;
+      color: var(--info);
+      font-weight: 700;
+    }
+    .block-target { color: var(--accent); font-size: 0.86rem; margin-top: 6px; }
+    .block-item ul { margin: 6px 0 0 18px; padding: 0; font-size: 0.86rem; color: #cbd5e1; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    details.traces { margin-top: 16px; }
+    pre.trace-box {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      overflow-x: auto;
+      font-size: 0.78rem;
+      max-height: 220px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>RallyForm Practice Coach</h1>
+      <span class="pill">ADK 2.0 Workflow</span>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('plan', this)">Practice Plan</button>
+      <button class="tab-btn" onclick="switchTab('log', this)">Log Results</button>
+      <button class="tab-btn" onclick="switchTab('progress', this)">Progress</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: PRACTICE PLAN -->
+    <section id="tab-plan" class="panel active">
+      <div class="grid-2">
+        <div class="card">
+          <div class="row" style="justify-content: space-between; margin-bottom: 8px;">
+            <h2 style="margin:0;">Coach Chat</h2>
+            <button class="secondary" onclick="resetSession()">New Session</button>
+          </div>
+          <div class="quick-prompts">
+            <span class="chip" onclick="fillChat('I have 25 minutes with a partner and want to improve my doubles backhand short serve.')">25m partner short serve</span>
+            <span class="chip" onclick="fillChat('My partner canceled and I only have 15 minutes now.')">Partner canceled → 15m</span>
+            <span class="chip" onclick="fillChat('I have 20 minutes solo to work on footwork, no floor markers available.')">20m solo footwork (no markers)</span>
+          </div>
+          <div id="chat-log" class="chat-log">
+            <div class="msg coach">Tell me your goal, how many minutes you have, and whether you're practicing solo or with a partner.</div>
+          </div>
+          <form onsubmit="sendChat(event)" class="row">
+            <input id="chat-input" type="text" placeholder="e.g., I have 25 minutes, practicing alone, want to improve my backhand short serve..." required />
+            <button id="chat-send-btn" type="submit" class="primary">Send</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Validated Practice Plan</h2>
+          <div id="plan-view" class="muted">
+            No validated plan yet. Describe a session on the left to generate a Python-validated plan with drill instructions and measurable targets.
+          </div>
+        </div>
+      </div>
+
+      <details class="traces">
+        <summary class="muted" style="cursor:pointer;">Execution &amp; Validation Traces (Observability Plugin)</summary>
+        <div style="margin-top: 8px;">
+          <button class="secondary" onclick="loadTraces()">Refresh Traces</button>
+          <pre id="trace-box" class="trace-box">Click Refresh Traces or send a message to inspect ADK tool/validation traces.</pre>
+        </div>
+      </details>
+    </section>
+
+    <!-- TAB 2: LOG RESULTS -->
+    <section id="tab-log" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Record Practice Result</h2>
+          <p class="muted">Enter natural language or exact drill metrics. Parsed values are shown for confirmation before writing to SQLite.</p>
+          <div class="field">
+            <label for="nl-result">Natural-language result (optional)</label>
+            <textarea id="nl-result" rows="3" placeholder="Example: 7 of 20 serves landed in the target. Most misses went long."></textarea>
+          </div>
+          <div class="field">
+            <label for="drill-select">Drill (auto-detected if left blank)</label>
+            <select id="drill-select"><option value="">-- Auto-detect from text --</option></select>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="score-successes">Successes (optional override)</label>
+              <input id="score-successes" type="number" placeholder="e.g. 7" />
+            </div>
+            <div class="field">
+              <label for="score-attempts">Attempts (optional override)</label>
+              <input id="score-attempts" type="number" placeholder="e.g. 20" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="miss-pattern">Miss pattern (optional)</label>
+            <select id="miss-pattern">
+              <option value="">Auto-detect from notes</option>
+              <option value="long">Long</option>
+              <option value="short">Short</option>
+              <option value="into_net">Into net</option>
+              <option value="wide">Wide</option>
+              <option value="high">Too high</option>
+              <option value="none">None</option>
+            </select>
+          </div>
+          <button class="primary" onclick="parseResult()">Parse &amp; Preview</button>
+        </div>
+
+        <div class="card">
+          <h2>Confirmation Preview</h2>
+          <div id="result-preview" class="muted">
+            Submit a result on the left to review parsed metrics, validation checks, and idempotency key before saving.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PROGRESS -->
+    <section id="tab-progress" class="panel">
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="row" style="justify-content: space-between;">
+          <h2 style="margin:0;">Skill Progress (Comparable Results Only)</h2>
+          <div class="row">
+            <select id="progress-skill" style="width:auto;" onchange="loadProgress()">
+              <option value="">All Skills</option>
+              <option value="short_serve">Short Serve</option>
+              <option value="footwork">Footwork</option>
+            </select>
+            <button class="secondary" onclick="loadProgress()">Refresh</button>
+          </div>
+        </div>
+        <div id="progress-signal" style="margin-top: 12px;"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Comparable Drill Series</h2>
+          <div id="comparable-groups" class="muted">Loading...</div>
+        </div>
+        <div class="card">
+          <h2>Recent Confirmed Results</h2>
+          <div id="recent-results" class="muted">Loading...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let currentSessionId = null;
+    let pendingDraft = null;
+    const playerId = "default_player";
+
+    function switchTab(name, btn) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + name).classList.add("active");
+      btn.classList.add("active");
+      if (name === "progress") loadProgress();
+    }
+
+    function fillChat(text) {
+      document.getElementById("chat-input").value = text;
+      document.getElementById("chat-input").focus();
+    }
+
+    function resetSession() {
+      currentSessionId = null;
+      document.getElementById("chat-log").innerHTML =
+        '<div class="msg coach">Started a new session. Tell me your skill goal, time budget, and solo or partner mode.</div>';
+      document.getElementById("plan-view").innerHTML =
+        '<span class="muted">No validated plan yet for this session.</span>';
+    }
+
+    function appendMsg(role, text) {
+      const box = document.getElementById("chat-log");
+      const div = document.createElement("div");
+      div.className = "msg " + role;
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendChat(e) {
+      e.preventDefault();
+      const input = document.getElementById("chat-input");
+      const btn = document.getElementById("chat-send-btn");
+      const text = input.value.trim();
+      if (!text) return;
+      appendMsg("user", text);
+      input.value = "";
+      btn.disabled = true;
+      try {
+        const res = await fetch("/api/coach/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text, session_id: currentSessionId, player_id: playerId })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          appendMsg("error", data.detail || "Request failed.");
+          return;
+        }
+        currentSessionId = data.session_id;
+        appendMsg("coach", data.reply || "(No text reply)");
+        if (data.plan) renderPlan(data.plan);
+        if (data.traces) {
+          document.getElementById("trace-box").textContent = JSON.stringify(data.traces, null, 2);
+        }
+      } catch (err) {
+        appendMsg("error", "Network error: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function renderPlan(plan) {
+      const container = document.getElementById("plan-view");
+      let html = `
+        <div class="meta-chips">
+          <span class="meta-tag"><strong>Time:</strong> ${plan.total_minutes} / ${plan.available_minutes} min</span>
+          <span class="meta-tag"><strong>Mode:</strong> ${escapeHtml(plan.mode)}</span>
+          <span class="meta-tag"><strong>Level:</strong> ${escapeHtml(plan.level)}</span>
+          <span class="meta-tag"><strong>Skill:</strong> ${escapeHtml(plan.skill_area)}</span>
+          <span class="meta-tag" style="color:var(--accent);">Validated</span>
+        </div>
+        <div class="banner info"><strong>Personalization:</strong> ${escapeHtml(plan.personalization_basis)}</div>
+      `;
+      if (plan.change_summary) {
+        html += `<div class="banner ok"><strong>Plan Update:</strong> ${escapeHtml(plan.change_summary)}</div>`;
+      }
+      for (const b of plan.blocks || []) {
+        const steps = (b.instructions || []).map(i => `<li>${escapeHtml(i)}</li>`).join("");
+        html += `
+          <div class="block-item">
+            <div class="block-head">
+              <div>
+                <span class="block-type">${escapeHtml(b.block_type)}</span>
+                <div><strong>${escapeHtml(b.title)}</strong></div>
+              </div>
+              <span class="pill">${b.minutes} min</span>
+            </div>
+            ${steps ? `<ul>${steps}</ul>` : ""}
+            ${b.target ? `<div class="block-target"><strong>Target:</strong> ${escapeHtml(b.target)}</div>` : ""}
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    async function loadDrillsDropdown() {
+      const res = await fetch("/api/drills");
+      const data = await res.json();
+      const sel = document.getElementById("drill-select");
+      for (const d of data.eligible_drills || []) {
+        const opt = document.createElement("option");
+        opt.value = d.id;
+        opt.textContent = `[${d.skill_area} | ${d.supported_modes.join("/")}] ${d.name}`;
+        sel.appendChild(opt);
+      }
+    }
+
+    async function parseResult() {
+      const rawText = document.getElementById("nl-result").value.trim();
+      const drillId = document.getElementById("drill-select").value || null;
+      const succRaw = document.getElementById("score-successes").value;
+      const attRaw = document.getElementById("score-attempts").value;
+      const miss = document.getElementById("miss-pattern").value || null;
+
+      const payload = {
+        raw_text: rawText,
+        drill_id: drillId,
+        successes: succRaw !== "" ? parseInt(succRaw, 10) : null,
+        attempts: attRaw !== "" ? parseInt(attRaw, 10) : null,
+        miss_pattern: miss,
+        player_id: playerId,
+        session_id: currentSessionId || "local-ui-session"
+      };
+      const res = await fetch("/api/results/parse", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      const d = data.draft;
+      pendingDraft = d.is_valid ? d : null;
+      const box = document.getElementById("result-preview");
+      if (!d.is_valid) {
+        box.innerHTML = `<div class="banner err"><strong>Validation Rejected:</strong><ul>${
+          (d.validation_errors || []).map(e => `<li>${escapeHtml(e)}</li>`).join("")
+        }</ul></div>`;
+        return;
+      }
+      const pct = Math.round((d.score_value || 0) * 100);
+      box.innerHTML = `
+        <div class="banner info">Review parsed details below, then confirm to persist to SQLite.</div>
+        <table>
+          <tr><th>Drill</th><td>${escapeHtml(d.drill_name)} (<code>${escapeHtml(d.drill_id)}</code>)</td></tr>
+          <tr><th>Scoring Setup</th><td><code>${escapeHtml(d.scoring_setup_key)}</code></td></tr>
+          <tr><th>Score</th><td><strong>${d.successes} / ${d.attempts} (${pct}%)</strong> ${escapeHtml(d.unit)}</td></tr>
+          <tr><th>Miss Pattern</th><td>${escapeHtml(d.miss_pattern)}</td></tr>
+          <tr><th>Notes</th><td>${escapeHtml(d.notes)}</td></tr>
+          <tr><th>Idempotency Key</th><td><code>${escapeHtml(d.idempotency_key)}</code></td></tr>
+        </table>
+        <div class="row" style="margin-top:12px;">
+          <button class="primary" onclick="confirmResult()">Confirm &amp; Save Result</button>
+          <span class="muted">Safe to retry — duplicates map to 1 record.</span>
+        </div>
+        <div id="confirm-status" style="margin-top:10px;"></div>
+      `;
+    }
+
+    async function confirmResult() {
+      if (!pendingDraft) return;
+      const res = await fetch("/api/results/confirm", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ draft: pendingDraft })
+      });
+      const data = await res.json();
+      const statusEl = document.getElementById("confirm-status");
+      if (!res.ok) {
+        statusEl.innerHTML = `<div class="banner err">${escapeHtml(data.detail || "Save failed.")}</div>`;
+        return;
+      }
+      const note = data.deduplicated
+        ? `Idempotent retry matched existing record <code>${escapeHtml(data.record.record_id)}</code> (no duplicate created).`
+        : `Saved record <code>${escapeHtml(data.record.record_id)}</code> to SQLite!`;
+      statusEl.innerHTML = `<div class="banner ok">${note}</div>`;
+    }
+
+    async function loadProgress() {
+      const skill = document.getElementById("progress-skill").value;
+      const qs = new URLSearchParams({ player_id: playerId });
+      if (skill) qs.set("skill_area", skill);
+      const res = await fetch("/api/progress?" + qs.toString());
+      const data = await res.json();
+
+      document.getElementById("progress-signal").innerHTML =
+        `<div class="banner ${data.has_history_for_skill ? "ok" : "info"}">
+          <strong>Coaching Signal (${escapeHtml(data.coaching_signal)}):</strong>
+          ${escapeHtml(data.coaching_explanation)}
+        </div>`;
+
+      const groupsEl = document.getElementById("comparable-groups");
+      if (!data.comparable_groups || data.comparable_groups.length === 0) {
+        groupsEl.innerHTML = '<span class="muted">No comparable results recorded yet for this filter.</span>';
+      } else {
+        groupsEl.innerHTML = data.comparable_groups.map(g => `
+          <div class="block-item">
+            <div class="block-head">
+              <strong>${escapeHtml(g.drill_name)}</strong>
+              <span class="pill">${escapeHtml(g.trend)}</span>
+            </div>
+            <div class="muted">Setup: <code>${escapeHtml(g.scoring_setup_key)}</code> · Sessions: ${g.record_count}</div>
+            <div style="margin-top:6px;">Latest: <strong>${escapeHtml(g.latest_score_display)}</strong> · Best: <strong>${escapeHtml(g.best_score_display)}</strong></div>
+          </div>
+        `).join("");
+      }
+
+      const recentEl = document.getElementById("recent-results");
+      if (!data.recent_results || data.recent_results.length === 0) {
+        recentEl.innerHTML = '<span class="muted">No saved results yet. Log one in the Log Results tab.</span>';
+      } else {
+        recentEl.innerHTML = `<table>
+          <thead><tr><th>Date</th><th>Drill</th><th>Score</th><th>Misses</th></tr></thead>
+          <tbody>${data.recent_results.map(r => `
+            <tr>
+              <td>${escapeHtml((r.practiced_at || "").slice(0, 10))}</td>
+              <td>${escapeHtml(r.drill_name)}</td>
+              <td><strong>${r.successes}/${r.attempts}</strong> (${Math.round(r.score_value * 100)}%)</td>
+              <td>${escapeHtml(r.miss_pattern)}</td>
+            </tr>`).join("")}
+          </tbody></table>`;
+      }
+    }
+
+    async function loadTraces() {
+      const qs = new URLSearchParams({ limit: "30" });
+      if (currentSessionId) qs.set("session_id", currentSessionId);
+      const res = await fetch("/api/traces?" + qs.toString());
+      const data = await res.json();
+      document.getElementById("trace-box").textContent = JSON.stringify(data.events, null, 2);
+    }
+
+    loadDrillsDropdown();
+  </script>
+</body>
+</html>
